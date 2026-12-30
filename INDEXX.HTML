@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZEEM MOVIES | Cinema Universe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#090909;color:#fff;font-family:Poppins,Arial,sans-serif}
+header{position:sticky;top:0;z-index:100;background:#101010ee;backdrop-filter:blur(12px);border-bottom:1px solid #292929;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:Orbitron,sans-serif;font-size:23px;font-weight:900;color:#ed174c;letter-spacing:1px}
+nav{display:flex;gap:20px}
+nav a{color:#ddd;text-decoration:none;font-size:14px}
+nav a:hover{color:#ed174c}
+#menuBtn{display:none;background:#222;color:white;border:0;padding:9px 13px;border-radius:7px}
+.hero{padding:65px 6% 45px;background:linear-gradient(90deg,#090909,#280713 65%,#090909)}
+.hero h1{font-family:Orbitron,sans-serif;font-size:clamp(30px,5vw,58px);margin-bottom:12px}
+.hero h1 span{color:#ed174c}
+.hero p{color:#bbb;max-width:650px;line-height:1.7}
+.search-wrap{padding:25px 5% 10px}
+#searchInput{width:100%;padding:16px 20px;border:1px solid #393939;border-radius:10px;background:#151515;color:white;font-size:15px;outline:none}
+#searchInput:focus{border-color:#ed174c}
+.section{padding:25px 5%}
+.section h2{font-family:Orbitron,sans-serif;font-size:22px;margin-bottom:18px}
+#categories{display:flex;gap:10px;flex-wrap:wrap}
+.category-btn,.azeem-btn{background:#191919;color:#eee;border:1px solid #393939;padding:10px 15px;border-radius:8px;cursor:pointer;transition:.2s}
+.category-btn:hover,.category-btn.active,.azeem-btn:hover{background:#ed174c;border-color:#ed174c;color:white}
+.azeem-filter-bar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.azeem-select{background:#191919;color:white;border:1px solid #393939;padding:10px;border-radius:8px}
+#movieGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:22px}
+.movie-card{background:#151515;border:1px solid #252525;border-radius:12px;overflow:hidden;transition:.25s;min-width:0}
+.movie-card:hover{transform:translateY(-7px);border-color:#ed174c;box-shadow:0 10px 30px #ed174c22}
+.movie-poster{position:relative;aspect-ratio:2/3;background:#222;cursor:pointer;overflow:hidden}
+.movie-poster img{width:100%;height:100%;object-fit:cover;display:block;transition:.3s}
+.movie-card:hover .movie-poster img{transform:scale(1.05)}
+.movie-overlay{position:absolute;inset:0;background:#0009;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:.2s}
+.movie-card:hover .movie-overlay{opacity:1}
+.play-icon{font-size:36px;color:#ed174c}
+.movie-info{padding:12px;cursor:pointer}
+.movie-info h3{font-size:14px;min-height:42px;line-height:1.5}
+.movie-meta{display:flex;justify-content:space-between;gap:5px;color:#aaa;font-size:12px;margin:8px 0}
+.movie-rating{color:#ffc34d}
+.movie-genre{font-size:11px;color:#ed5477}
+.azeem-card-actions{display:flex;gap:6px;padding:0 10px 12px}
+.azeem-card-actions button{flex:1;background:#242424;color:white;border:1px solid #393939;border-radius:6px;padding:7px 3px;font-size:10px;cursor:pointer}
+.azeem-card-actions button:hover{background:#ed174c}
+#emptyMessage{display:none;color:#aaa;padding:25px;text-align:center}
+footer{text-align:center;padding:35px;color:#777;border-top:1px solid #252525;margin-top:35px}
+#movieModal{display:none;position:fixed;inset:0;z-index:500;background:#000e;overflow-y:auto;align-items:flex-start;justify-content:center;padding:30px 12px}
+.modal-content{position:relative;background:#151515;border:1px solid #444;border-radius:15px;width:min(850px,100%);padding:25px;margin:auto}
+#closeModal{position:absolute;right:15px;top:12px;background:#ed174c;color:white;border:0;border-radius:7px;padding:8px 12px;cursor:pointer;z-index:2}
+.modal-main{display:flex;gap:22px;padding-top:28px}
+#modalPoster{width:190px;max-width:35%;height:auto;object-fit:cover;border-radius:10px;align-self:flex-start;background:#222;aspect-ratio:2/3}
+.modal-details{flex:1;min-width:0}
+#modalTitle{font-size:25px;margin-bottom:12px}
+#modalDescription{color:#bbb;line-height:1.7;margin:15px 0}
+.modal-meta{color:#ed5477;font-size:13px;display:flex;flex-wrap:wrap;gap:15px}
+.azeem-extra-controls,.azeem-filter-bar,.azeem-player-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:15px 0}
+.azeem-player-panel{background:#080808;padding:14px;border-radius:12px;border:1px solid #333;margin-top:20px}
+.azeem-player-panel video{width:100%;max-height:75vh;background:#000}
+.azeem-player-panel.minimized video{display:none}
+.azeem-source-status{color:#ddd;padding:10px;font-size:13px}
+.azeem-stream-link{display:block;color:white;background:#202020;padding:12px;margin:8px 0;border-radius:8px;text-decoration:none;border:1px solid #444}
+.azeem-stream-link:hover{background:#ed174c}
+.azeem-youtube-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:15px}
+.azeem-youtube-item{background:#171717;color:white;border:1px solid #333;border-radius:10px;overflow:hidden;cursor:pointer;text-align:left}
+.azeem-youtube-item img{width:100%;display:block}
+.azeem-youtube-item span{display:block;padding:10px}
+.azeem-youtube-frame{width:100%;aspect-ratio:16/9;border:0}
+@media(max-width:650px){
+ header{flex-wrap:wrap}.logo{font-size:18px}
+ #menuBtn{display:block}
+ nav{display:none;width:100%;flex-direction:column}
+ nav.show{display:flex}
+ #movieGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .section{padding:20px 4%}
+ .modal-main{flex-direction:column}
+ #modalPoster{width:145px;max-width:100%}
+ .modal-content{padding:17px}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="logo">AZEEM MOVIES</div>
+ <button id="menuBtn">☰ Menu</button>
+ <nav id="navLinks">
+  <a href="#home">Home</a>
+  <a href="#movies">Movies</a>
+  <a href="#categoriesSection">Categories</a>
+ </nav>
+</header>
+
+<section class="hero" id="home">
+ <h1>WELCOME TO <span>AZEEM MOVIES</span></h1>
+ <p>Your cinema universe. Explore 200 movies, discover movie details, save favorites and watch available videos.</p>
+</section>
+
+<div class="search-wrap">
+ <input type="search" id="searchInput" placeholder="Search movies by title, genre or year...">
+</div>
+
+<section class="section" id="categoriesSection">
+ <h2>EXPLORE CATEGORIES</h2>
+ <div id="categories"></div>
+</section>
+
+<section class="section" id="movies">
+ <h2>ALL MOVIES</h2>
+ <div id="movieGrid"></div>
+ <p id="emptyMessage">No movies found.</p>
+</section>
+
+<div id="movieModal">
+ <div class="modal-content">
+  <button id="closeModal">✕ Close</button>
+  <div class="modal-main">
+   <img id="modalPoster" src="https://placehold.co/400x600/151515/ffffff?text=AZEEM+MOVIES" alt="Movie poster">
+   <div class="modal-details">
+    <h2 id="modalTitle">Movie Title</h2>
+    <div class="modal-meta">
+     <span id="modalYear"></span>
+     <span id="modalGenre"></span>
+     <span id="modalRating"></span>
+    </div>
+    <p id="modalDescription">Movie details will appear here.</p>
+    <a id="downloadLink" style="display:none;color:#ed5477" href="#" target="_blank" rel="noopener">Download</a>
+   </div>
+  </div>
+ </div>
+</div>
+
+<footer>© 2026 AZEEM MOVIES | Your Cinema Universe</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
